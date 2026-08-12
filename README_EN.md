@@ -47,14 +47,14 @@ Built on a decoupled architecture (**React 18 + Vite** frontend and **Node.js Ex
 
 ```mermaid
 graph TD
-    Client[3rd-Party Clients / Apps<br/>NextChat / LobeChat / Cursor / SDK] -->|OpenAI Format /v1/chat/completions| Server
+    Client["3rd-Party Clients / Apps (NextChat / LobeChat / Cursor / SDK)"] -->|"OpenAI Format /v1/chat/completions"| Server
 
-    subgraph BackendProxy [API Hub Backend Proxy (Node.js + Express)]
-        Server[Express API Router]
-        Auth[JWT Authentication & Permission Check]
-        Balancer[Smart Model Resolver & Name Mapper]
-        Proxy[HTTP / HTTPS Proxy Dispatcher]
-        DB[(SQLite Database<br/>users / models / logs / orders)]
+    subgraph BackendProxy ["API Hub Backend Proxy (Node.js + Express)"]
+        Server["Express API Router"]
+        Auth["JWT Authentication & Permission Check"]
+        Balancer["Smart Model Resolver & Name Mapper"]
+        Proxy["HTTP / HTTPS Proxy Dispatcher"]
+        DB[("SQLite Database (users / models / logs / orders)")]
         
         Server --> Auth
         Auth --> Balancer
@@ -62,17 +62,17 @@ graph TD
         Balancer --> Proxy
     end
 
-    subgraph UpstreamProviders [AI Upstream Providers]
-        Google[Google Gemini Official API<br/>gemini-2.0-flash / gemini-1.5-flash]
-        OpenAI[OpenAI Official / Mirrors<br/>gpt-4o / o3-mini]
-        Claude[Anthropic API<br/>claude-3-5-sonnet]
-        Custom[Custom 3rd-Party Models]
+    subgraph UpstreamProviders ["AI Upstream Providers"]
+        Google["Google Gemini Official API (gemini-2.0-flash / gemini-1.5-flash)"]
+        OpenAI["OpenAI Official / Mirrors (gpt-4o / o3-mini)"]
+        Claude["Anthropic API (claude-3-5-sonnet)"]
+        Custom["Custom 3rd-Party Models"]
     end
 
-    Proxy -->|With Upstream Key| Google
-    Proxy -->|With Upstream Key| OpenAI
-    Proxy -->|With Upstream Key| Claude
-    Proxy -->|With Upstream Key| Custom
+    Proxy -->|"With Upstream Key"| Google
+    Proxy -->|"With Upstream Key"| OpenAI
+    Proxy -->|"With Upstream Key"| Claude
+    Proxy -->|"With Upstream Key"| Custom
 ```
 
 ---

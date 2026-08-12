@@ -47,14 +47,14 @@
 
 ```mermaid
 graph TD
-    Client[第三方客户端 / 应用<br/>NextChat / LobeChat / Cursor / SDK] -->|OpenAI 格式请求 /v1/chat/completions| Server
+    Client["第三方客户端 / 应用 (NextChat / LobeChat / Cursor / SDK)"] -->|"OpenAI 格式请求 /v1/chat/completions"| Server
 
-    subgraph BackendProxy [API Hub 后端代理服务 (Node.js + Express)]
-        Server[Express 服务端 API Router]
-        Auth[JWT 鉴权 & 权限校验 verifyModelAccess]
-        Balancer[智能路由与模型名称映射器]
-        Proxy[HTTP / HTTPS Proxy Dispatcher (undici)]
-        DB[(SQLite 数据库<br/>users / models / logs / orders)]
+    subgraph BackendProxy ["API Hub 后端代理服务 (Node.js + Express)"]
+        Server["Express 服务端 API Router"]
+        Auth["JWT 鉴权 & 权限校验 verifyModelAccess"]
+        Balancer["智能路由与模型名称映射器"]
+        Proxy["HTTP / HTTPS Proxy Dispatcher (undici)"]
+        DB[("SQLite 数据库 (users / models / logs / orders)")]
         
         Server --> Auth
         Auth --> Balancer
@@ -62,17 +62,17 @@ graph TD
         Balancer --> Proxy
     end
 
-    subgraph UpstreamProviders [大模型运营商接口]
-        Google[Google Gemini Official API<br/>gemini-2.0-flash / gemini-1.5-flash]
-        OpenAI[OpenAI Official / Mirror<br/>gpt-4o / o3-mini]
-        Claude[Anthropic API<br/>claude-3-5-sonnet]
-        Custom[自定义第三方模型 API]
+    subgraph UpstreamProviders ["大模型运营商接口"]
+        Google["Google Gemini Official API (gemini-2.0-flash / gemini-1.5-flash)"]
+        OpenAI["OpenAI Official / Mirror (gpt-4o / o3-mini)"]
+        Claude["Anthropic API (claude-3-5-sonnet)"]
+        Custom["自定义第三方模型 API"]
     end
 
-    Proxy -->|携带 Upstream Key| Google
-    Proxy -->|携带 Upstream Key| OpenAI
-    Proxy -->|携带 Upstream Key| Claude
-    Proxy -->|携带 Upstream Key| Custom
+    Proxy -->|"携带 Upstream Key"| Google
+    Proxy -->|"携带 Upstream Key"| OpenAI
+    Proxy -->|"携带 Upstream Key"| Claude
+    Proxy -->|"携带 Upstream Key"| Custom
 ```
 
 ---
